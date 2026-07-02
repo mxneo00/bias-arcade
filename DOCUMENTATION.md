@@ -19,7 +19,7 @@
 
 ## Overview
 
-Bias Arcade is a K-pop music game web application for fans who want to either test their song knowledge or play other fun minigames similar to those they find as Youtube videos. Users connect a Premium Spotify account, choose a game mode, and play rounds where they either identify songs from short audio snippets (Guess the Song) or pick between two songs head-to-head (Save One Drop One Song). Completing games earns points, maintains streaksm and unlocks collectible badges tracked in a personal collection. 
+Bias Arcade is a K-pop music game web application for fans who want to either test their song knowledge or play other fun minigames similar to those they find as Youtube videos. Users connect a Premium Spotify account, choose a game mode, and play rounds where they either identify songs from short audio snippets (Guess the Song) or pick between two songs head-to-head (Save One Drop One Song). Completing games earns points, maintains streaks and unlocks collectible badges tracked in a personal collection. 
 
 The app is scoped to K-pop: all track retrieval contains genre-filtered Spotify API calls, and there is a hardcoded artist registery of 50+ groups and solo artists that powers the "Artist Select" mode.
 
@@ -162,11 +162,11 @@ bias-arcade/
     │   │   └── next-auth.d.ts              # Extends Session type with user.id
     │   └── __tests__/                      # Jest test files
     ├── config/firebase.ts                  # Firebase client SDK initialization
-    ├── middleware.ts                        # Dev-only: localhost → 127.0.0.1 redirect
     ├── jest.config.js
     ├── next.config.ts
     └── package.json
 ```
+Note: There used to be a middleware.ts file that performed a localhost → 127.0.0.1 redirect. It was later remade to become proxy.ts as middleware.ts was deprecated. It has now since been removed completely as it was potentially causing conflict with Vercel deployment. If necessary it can be reintroduced in the future. 
 
 ---
 
@@ -585,7 +585,7 @@ The artist registry is a large hardcoded TypeScript file (~700 lines). Adding a 
 
 ### Game Hub Additions
 
-- Guess the Song by ______ (Into, Outro, Bridge, Chorus): Attempt to utilize the startMs to filter track snippets to certain parts of songs.
+- Guess the Song by ______ (Intro, Outro, Bridge, Chorus): Attempt to utilize `startMs` to filter track snippets to specific parts of songs.
 - Save One Drop 3: Instead of just dropping one song users have to drop 3 from selections.
 - Additional Save one drop X song(s) versions: These could vary by company filters, generations, debut songs, latest releases, ect...
 
@@ -599,4 +599,4 @@ The artist registry is a large hardcoded TypeScript file (~700 lines). Adding a 
 - Properly design a UI that suits the atmosphere of the application
 - Add accessibilty features
 - Provide opportunity for artist additions for Artist Select game modes.
-- Implement daily challenge: Randomly select a game and game mode that will rotate everyday. (Examples: GTS - Artist Select - Ateez, SODO - Artist Select - Shinee + Got7)
+- Implement daily challenge: Randomly select a game and game mode that will rotate daily. (Examples: GTS - Artist Select - Ateez, SODO - Artist Select - Shinee + Got7)
