@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/server/auth";
 import { adminDb } from "@/server/firebase-admin";
 import { evaluateCollection } from "@/lib/collections/evaluate";
+import { normalizeClaimedBadges } from "@/lib/collections/claimed-badges";
 
 export async function GET() {
     const session = await getServerSession(authOptions);
@@ -31,12 +32,12 @@ export async function GET() {
             longestStreak: 0,
             gameHistory: [],
         };
-        const claimedBadges = Array.isArray(data?.claimedBadges) ? data.claimedBadges : [];
+        const claimedBadges = normalizeClaimedBadges(data?.claimedBadges, data?.updatedAt ?? new Date(0).toISOString());
         const evaluatedCollection = evaluateCollection(stats, claimedBadges);
 
         return NextResponse.json({
             collectionItems: evaluatedCollection,
-            claimedBadges,
+            claimedBadges: Object.keys(claimedBadges),
         });
     } catch (error) {
         console.error("Error fetching collection progress:", error);

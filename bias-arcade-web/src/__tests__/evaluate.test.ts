@@ -37,17 +37,17 @@ describe('evaluateCollection', () => {
         expect(firstGame.dateUnlocked).not.toBeNull();
     });
 
-    it('marks a badge as claimed when it is in the claimed list', () => {
+    it('marks a badge as claimed when it is in the claimed map', () => {
         const stats: UserStats = { ...baseStats, totalGamesPlayed: 1 };
-        const items = evaluateCollection(stats, ['first_game']);
+        const items = evaluateCollection(stats, { first_game: '2026-01-01T00:00:00.000Z' });
         const firstGame = items.find(i => i.badge.id === 'first_game')!;
         expect(firstGame.badge.status).toBe('claimed');
-        expect(firstGame.dateClaimed).not.toBeNull();
+        expect(firstGame.dateClaimed).toBe('2026-01-01T00:00:00.000Z');
     });
 
     it('claimed takes precedence over unlocked in the status', () => {
         const stats: UserStats = { ...baseStats, totalGamesPlayed: 5 };
-        const items = evaluateCollection(stats, ['first_game']);
+        const items = evaluateCollection(stats, { first_game: '2026-01-01T00:00:00.000Z' });
         const firstGame = items.find(i => i.badge.id === 'first_game')!;
         expect(firstGame.badge.status).toBe('claimed');
     });

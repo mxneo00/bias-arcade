@@ -26,13 +26,13 @@ export async function POST() {
     if (snap.exists) {
         await userDocRef.update({
             stats: defaultStats,
-            claimedBadges: [],
+            claimedBadges: {},
             updatedAt: new Date().toISOString(),
         });
     } else {
         await userDocRef.set({
             stats: defaultStats,
-            claimedBadges: [],
+            claimedBadges: {},
             createdAt: new Date().toISOString(),
             updatedAt: new Date().toISOString(),
         });

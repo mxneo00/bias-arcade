@@ -11,6 +11,7 @@ import { authOptions } from '@/server/auth';
 
 import { adminDb } from "@/server/firebase-admin";
 import { evaluateCollection } from "@/lib/collections/evaluate";
+import { normalizeClaimedBadges } from "@/lib/collections/claimed-badges";
 import type { UserStats } from "@/lib/collections/types";
 
 
@@ -33,7 +34,7 @@ export default async function Profile() {
     const userDocSnap = await userDocRef.get();
     const userData = userDocSnap.data();
     const stats: UserStats = (userData?.stats as UserStats | undefined) || emptyStats;
-    const claimedBadges = Array.isArray(userData?.claimedBadges) ? userData.claimedBadges : [];
+    const claimedBadges = normalizeClaimedBadges(userData?.claimedBadges, userData?.updatedAt ?? new Date(0).toISOString());
     const totalScore = stats.gameHistory.reduce((sum, game) => sum + game.score, 0);
     const collectionItems = evaluateCollection(stats, claimedBadges);
     const unlockedOrClaimed = collectionItems.filter(item => item.badge.status === "unlocked" || item.badge.status === "claimed").length;
@@ -73,7 +74,7 @@ export default async function Profile() {
                                 <li>Highest streak: {stats.longestStreak}</li>
                                 <li>Total score: {totalScore}</li>
                                 <li>Average score: {Math.round(stats.averageScore)}</li>
-                                <li>Badges claimed: {claimedBadges.length}/{collectionItems.length}</li>
+                                <li>Badges claimed: {Object.keys(claimedBadges).length}/{collectionItems.length}</li>
                                 <li>Badges unlocked: {unlockedOrClaimed}</li>
                             </ul>
                         </div>

@@ -4,7 +4,7 @@ import { UserStats, CollectionItem } from "./types";
 
 export function evaluateCollection(
     userStats: UserStats,
-    claimedBadgeIds: string[] = []
+    claimedBadges: Record<string, string> = {}
 ): CollectionItem[] {
     return badges.map(badge => {
         const unlockRule = unlockRules.find(rule => rule.id === badge.id);
@@ -14,7 +14,7 @@ export function evaluateCollection(
         }
 
         const isUnlocked = unlockRule.isMet(userStats);
-        const isClaimed = claimedBadgeIds.includes(badge.id);
+        const isClaimed = Object.prototype.hasOwnProperty.call(claimedBadges, badge.id);
 
         const status = isClaimed
             ? "claimed"
@@ -29,7 +29,7 @@ export function evaluateCollection(
             },
             unlockRule,
             dateUnlocked: isUnlocked ? new Date().toISOString() : null,
-            dateClaimed: isClaimed ? new Date().toISOString() : null,
+            dateClaimed: isClaimed ? claimedBadges[badge.id] : null,
         };
     });
 }

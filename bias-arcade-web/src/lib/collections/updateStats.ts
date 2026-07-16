@@ -52,5 +52,5 @@ export async function updateUserStats(userId: string, gameData: GameUpdateData) 
         return;
     }
 
-    await userDocRef.set({ stats: nextStats, claimedBadges: [], createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
+    await userDocRef.set({ stats: nextStats, claimedBadges: {}, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
 }

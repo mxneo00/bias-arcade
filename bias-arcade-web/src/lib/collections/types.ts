@@ -1,7 +1,7 @@
 export type UserCollectionDoc = {
     userId: string;
     stats: UserStats;
-    claimedBadges: string[]; // Array of badge IDs that the user has claimed
+    claimedBadges: Record<string, string>; // Map of badge ID -> ISO date it was claimed
     updatedAt: string; // ISO date string
 }
 

@@ -34,13 +34,14 @@ export function BadgeGrid() {
 			});
 
 			if (response.ok) {
+				const data = await response.json();
 				setCollection((prev) =>
 					prev.map((item) =>
 						item.badge.id === badgeId
 							? {
 								...item,
 								badge: { ...item.badge, status: "claimed" },
-								dateClaimed: new Date().toISOString(),
+								dateClaimed: data.dateClaimed ?? new Date().toISOString(),
 							}
 							: item
 					)

@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/server/auth";
 import { adminDb } from "@/server/firebase-admin";
 import { evaluateCollection } from "@/lib/collections/evaluate";
+import { normalizeClaimedBadges } from "@/lib/collections/claimed-badges";
 
 export async function GET() {
     const session = await getServerSession(authOptions);
@@ -39,13 +40,13 @@ export async function GET() {
             longestStreak: 0,
             gameHistory: [],
         };
-        const claimedBadges = Array.isArray(data?.claimedBadges) ? data.claimedBadges : [];
+        const claimedBadges = normalizeClaimedBadges(data?.claimedBadges, data?.updatedAt ?? new Date(0).toISOString());
         const evaluatedCollection = evaluateCollection(stats, claimedBadges);
 
         return NextResponse.json({
             stats,
             collectionItems: evaluatedCollection,
-            claimedBadges,
+            claimedBadges: Object.keys(claimedBadges),
         });
     } catch (error) {
         console.error("Error fetching collection data:", error);
@@ -71,20 +72,21 @@ export async function POST(request: Request) {
         }
 
         const data = collectionSnap.data();
-        const claimedBadges = data?.claimedBadges || [];
+        const claimedBadges = normalizeClaimedBadges(data?.claimedBadges, data?.updatedAt ?? new Date(0).toISOString());
 
-        if (claimedBadges.includes(badgeId)) {
+        if (Object.prototype.hasOwnProperty.call(claimedBadges, badgeId)) {
             return NextResponse.json({ error: "Badge already claimed" }, { status: 400 });
         }
 
-        claimedBadges.push(badgeId);
-        
-        await collectionDocRef.update({ 
-            claimedBadges, 
-            updatedAt: new Date().toISOString()
+        const dateClaimed = new Date().toISOString();
+        claimedBadges[badgeId] = dateClaimed;
+
+        await collectionDocRef.update({
+            claimedBadges,
+            updatedAt: dateClaimed
         });
 
-        return NextResponse.json({ message: "Badge claimed successfully" });
+        return NextResponse.json({ message: "Badge claimed successfully", dateClaimed });
     } catch (error) {
         console.error("Error claiming badge:", error);
         return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
