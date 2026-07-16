@@ -68,7 +68,7 @@ export const artistRegistry: ArtistRegistry[] = [
         type: "group",
     },
     // #endregion
-    // region AMPERSANDONE
+    // #region AMPERSANDONE
     // ─── AMPERS&ONE ────────────────────────────────────────────────────────────────
     {
         id: "ampers&one",
@@ -76,8 +76,7 @@ export const artistRegistry: ArtistRegistry[] = [
         label: "AMPERS&ONE",
         type: "group",
     },
-    // end region
-
+    // #endregion
     // #region ASTRO
     // ─── ASTRO ────────────────────────────────────────────────────────────────
     {
