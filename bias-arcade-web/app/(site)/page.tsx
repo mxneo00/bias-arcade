@@ -100,7 +100,7 @@ export default async function Home() {
               <h1>Play quick rounds built for your favorites.</h1>
               <p>
                 Bias Arcade is a lightweight way to jump into short K-pop
-                challenges. Compete in minutes, discover songs you love, and
+                challenges. Complete in minutes, discover songs you love, and
                 keep the fun going.
               </p>
               <p className={styles.hint}>

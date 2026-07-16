@@ -35,18 +35,18 @@ export const unlockRules: UnlockRule[] = [
     },
     // Streak Related Unlock Rules
     {
-        id: "3_game_streak",
-        description: "Achieve a 3-game winning streak",
+        id: "3_round_streak",
+        description: "Achieve a 3-round winning streak",
         isMet: (stats) => stats.longestStreak >= 3,
     },
     {
-        id: "5_game_streak",
-        description: "Achieve a 5-game winning streak",
+        id: "5_round_streak",
+        description: "Achieve a 5-round winning streak",
         isMet: (stats) => stats.longestStreak >= 5,
     },
     {
-        id: "10_game_streak",
-        description: "Achieve a 10-game winning streak",
+        id: "10_round_streak",
+        description: "Achieve a 10-round winning streak",
         isMet: (stats) => stats.longestStreak >= 10,
     },
 ];
